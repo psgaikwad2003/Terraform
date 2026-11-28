@@ -224,7 +224,7 @@ resource "aws_db_instance" "replica" {
   performance_insights_enabled          = true
   performance_insights_retention_period = 7
   monitoring_interval                   = 60
-  monitoring_role_arn          = aws_iam_role.rds_monitoring.arn
+  monitoring_role_arn                   = aws_iam_role.rds_monitoring.arn
 
   tags = {
     Name = "${var.project_name}-rds-replica"

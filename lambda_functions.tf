@@ -57,13 +57,13 @@ resource "aws_iam_role_policy" "lambda_dynamodb_policy" {
 
 # 1. GET Items Function
 resource "aws_lambda_function" "get_items" {
-  function_name    = "${var.project_name}-get-items"
-  role             = aws_iam_role.lambda_exec_role.arn
-  handler          = "index.handler"
-  runtime          = "nodejs20.x"
-  architectures    = ["arm64"]
-  timeout          = 30
-  memory_size      = 256
+  function_name = "${var.project_name}-get-items"
+  role          = aws_iam_role.lambda_exec_role.arn
+  handler       = "index.handler"
+  runtime       = "nodejs20.x"
+  architectures = ["arm64"]
+  timeout       = 30
+  memory_size   = 256
 
   ephemeral_storage {
     size = 512
@@ -89,13 +89,13 @@ resource "aws_lambda_function" "get_items" {
 
 # 2. POST (Create) Item Function
 resource "aws_lambda_function" "create_item" {
-  function_name    = "${var.project_name}-create-item"
-  role             = aws_iam_role.lambda_exec_role.arn
-  handler          = "index.handler"
-  runtime          = "nodejs20.x"
-  architectures    = ["arm64"]
-  timeout          = 30
-  memory_size      = 256
+  function_name = "${var.project_name}-create-item"
+  role          = aws_iam_role.lambda_exec_role.arn
+  handler       = "index.handler"
+  runtime       = "nodejs20.x"
+  architectures = ["arm64"]
+  timeout       = 30
+  memory_size   = 256
 
   ephemeral_storage {
     size = 512
