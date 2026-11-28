@@ -58,10 +58,11 @@ resource "aws_secretsmanager_secret_version" "api_keys" {
 
 # 3. Application JWT Secret
 resource "aws_secretsmanager_secret" "jwt_secret" {
-  name                    = "${var.project_name}/app/jwt-secret"
-  description             = "JWT signing secret for authentication tokens"
-  kms_key_id              = aws_kms_key.storage_key.arn
-  recovery_window_in_days = 7
+  name                           = "${var.project_name}/app/jwt-secret"
+  description                    = "JWT signing secret for authentication tokens"
+  kms_key_id                     = aws_kms_key.storage_key.arn
+  recovery_window_in_days        = 7
+  force_overwrite_replica_secret = false
 
   tags = merge(local.common_tags, {
     Name = "${var.project_name}-jwt-secret"
