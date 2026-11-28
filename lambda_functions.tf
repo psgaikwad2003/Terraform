@@ -121,13 +121,18 @@ resource "aws_lambda_function" "create_item" {
 
 # 3. DELETE Item Function
 resource "aws_lambda_function" "delete_item" {
-  function_name    = "${var.project_name}-delete-item"
-  role             = aws_iam_role.lambda_exec_role.arn
-  handler          = "index.handler"
-  runtime          = "nodejs20.x"
-  architectures    = ["arm64"]
-  timeout          = 30
-  memory_size      = 128
+  function_name = "${var.project_name}-delete-item"
+  role          = aws_iam_role.lambda_exec_role.arn
+  handler       = "index.handler"
+  runtime       = "nodejs20.x"
+  architectures = ["arm64"]
+  timeout       = 30
+  memory_size   = 128
+
+  ephemeral_storage {
+    size = 512
+  }
+
   filename         = "${path.module}/lambda_payload.zip"
   source_code_hash = filebase64sha256("${path.module}/lambda_payload.zip")
 
