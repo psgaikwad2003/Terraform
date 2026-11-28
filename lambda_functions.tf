@@ -15,9 +15,9 @@ resource "aws_iam_role" "lambda_exec_role" {
     }]
   })
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-lambda-exec-role"
-  }
+  })
 }
 
 # Attach Managed Policies
@@ -82,9 +82,9 @@ resource "aws_lambda_function" "get_items" {
     mode = "Active"
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-get-items"
-  }
+  })
 }
 
 # 2. POST (Create) Item Function
@@ -114,9 +114,9 @@ resource "aws_lambda_function" "create_item" {
     mode = "Active"
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-create-item"
-  }
+  })
 }
 
 # 3. DELETE Item Function
@@ -147,9 +147,9 @@ resource "aws_lambda_function" "delete_item" {
     mode = "Active"
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-delete-item"
-  }
+  })
 }
 
 # CloudWatch Log Groups
