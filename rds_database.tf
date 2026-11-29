@@ -78,12 +78,12 @@ resource "aws_security_group" "rds" {
 # KMS Key for Database Storage Encryption
 resource "aws_kms_key" "rds" {
   description             = "KMS key for RDS storage encryption"
-  deletion_window_in_days = 10
+  deletion_window_in_days = var.kms_deletion_window_days
   enable_key_rotation     = true
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-rds-kms"
-  }
+  })
 }
 
 resource "aws_kms_alias" "rds" {
