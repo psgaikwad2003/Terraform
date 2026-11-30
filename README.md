@@ -115,6 +115,12 @@ terraform apply
 - **Pre-commit Hooks**: Enforces trailing whitespace cleanup, JSON/YAML linting, and automated `terraform fmt` prior to commit creation.
 - **Example Variable Configuration**: `terraform.tfvars.example` provides a documented baseline for environment customization.
 
+## Parameter Validation & Protection Updates (28–30 Nov)
+
+- **Key Safety & Rotation Controls**: Enforced KMS policy lockout safety checks across database CMKs and standardized configurable deletion windows.
+- **Deletion Protection Binding**: Bound primary RDS PostgreSQL and DynamoDB table deletion protection settings to `var.enable_deletion_protection`.
+- **Input Validation Rules**: Added explicit validation bounds for `kms_deletion_window_days` and `rds_storage_type` parameters.
+
 ## Reliability & Compute Tuning Updates (26–27 Nov)
 
 - **Alarm Sensitivity Calibration**: CloudWatch alarms configured with `datapoints_to_alarm` evaluation windows to mitigate false positive alerts.
