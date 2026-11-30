@@ -8,7 +8,7 @@ resource "aws_dynamodb_table" "items_table" {
   billing_mode                = "PAY_PER_REQUEST"
   table_class                 = "STANDARD"
   hash_key                    = "id"
-  deletion_protection_enabled = true
+  deletion_protection_enabled = var.enable_deletion_protection
 
   attribute {
     name = "id"
@@ -55,7 +55,7 @@ resource "aws_dynamodb_table" "sessions_table" {
   billing_mode                = "PAY_PER_REQUEST"
   table_class                 = "STANDARD"
   hash_key                    = "session_id"
-  deletion_protection_enabled = true
+  deletion_protection_enabled = var.enable_deletion_protection
 
   attribute {
     name = "session_id"
