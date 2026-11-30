@@ -115,6 +115,11 @@ variable "kms_deletion_window_days" {
   description = "Duration in days after which the key is deleted upon destruction"
   type        = number
   default     = 30
+
+  validation {
+    condition     = var.kms_deletion_window_days >= 7 && var.kms_deletion_window_days <= 30
+    error_message = "KMS deletion window must be between 7 and 30 days."
+  }
 }
 
 variable "allowed_countries" {
