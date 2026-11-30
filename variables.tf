@@ -132,4 +132,9 @@ variable "rds_storage_type" {
   description = "Storage type allocated for RDS database instances (e.g., gp3, io1)"
   type        = string
   default     = "gp3"
+
+  validation {
+    condition     = contains(["gp2", "gp3", "io1", "io2"], var.rds_storage_type)
+    error_message = "RDS storage type must be one of: gp2, gp3, io1, io2."
+  }
 }
