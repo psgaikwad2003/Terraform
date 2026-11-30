@@ -182,7 +182,7 @@ resource "aws_db_instance" "primary" {
 
   multi_az                  = true
   publicly_accessible       = false
-  deletion_protection       = true
+  deletion_protection       = var.enable_deletion_protection
   skip_final_snapshot       = false
   final_snapshot_identifier = "${var.project_name}-final-snapshot"
 
