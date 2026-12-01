@@ -118,6 +118,7 @@ resource "aws_cloudwatch_metric_alarm" "alb_5xx_errors" {
   alarm_description   = "ALB 5xx error rate is elevated"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
+  datapoints_to_alarm = 2
   metric_name         = "HTTPCode_Target_5XX_Count"
   namespace           = "AWS/ApplicationELB"
   period              = 60
@@ -192,6 +193,7 @@ resource "aws_cloudwatch_metric_alarm" "ecs_memory_high" {
   alarm_description   = "ECS Service memory utilization exceeded 85%"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
+  datapoints_to_alarm = 2
   metric_name         = "MemoryUtilization"
   namespace           = "AWS/ECS"
   period              = 60
