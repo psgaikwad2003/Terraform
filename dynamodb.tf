@@ -43,9 +43,9 @@ resource "aws_dynamodb_table" "items_table" {
     enabled        = true
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-items-table"
-  }
+  })
 }
 
 
@@ -76,9 +76,9 @@ resource "aws_dynamodb_table" "sessions_table" {
     kms_key_arn = aws_kms_key.database_key.arn
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-sessions-table"
-  }
+  })
 }
 
 # CloudWatch Alarms for DynamoDB
@@ -98,9 +98,9 @@ resource "aws_cloudwatch_metric_alarm" "dynamodb_throttled_requests" {
     TableName = aws_dynamodb_table.items_table.name
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-dynamodb-throttled-alarm"
-  }
+  })
 }
 
 resource "aws_cloudwatch_metric_alarm" "dynamodb_system_errors" {
@@ -119,9 +119,9 @@ resource "aws_cloudwatch_metric_alarm" "dynamodb_system_errors" {
     TableName = aws_dynamodb_table.items_table.name
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-dynamodb-errors-alarm"
-  }
+  })
 }
 
 # Outputs
