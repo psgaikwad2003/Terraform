@@ -115,6 +115,11 @@ resource "aws_route_table_association" "private" {
 resource "aws_cloudwatch_log_group" "vpc_flow_logs" {
   name              = "/aws/vpc/${var.project_name}-flowlogs"
   retention_in_days = 30
+  kms_key_id        = aws_kms_key.storage_key.arn
+
+  tags = merge(local.common_tags, {
+    Name = "${local.name_prefix}-vpc-flow-logs"
+  })
 }
 
 resource "aws_iam_role" "flow_log_role" {
