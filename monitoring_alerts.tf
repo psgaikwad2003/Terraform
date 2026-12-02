@@ -64,6 +64,7 @@ resource "aws_sns_topic_subscription" "email" {
 resource "aws_cloudwatch_log_group" "app" {
   name              = "/aws/app/${var.project_name}"
   retention_in_days = 30
+  kms_key_id        = aws_kms_key.storage_key.arn
 
   tags = merge(local.common_tags, {
     Name = "${var.project_name}-log-group"
