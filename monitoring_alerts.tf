@@ -49,9 +49,9 @@ resource "aws_sns_topic" "alerts" {
   name              = "${var.project_name}-alerts"
   kms_master_key_id = "alias/aws/sns"
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-alerts-topic"
-  }
+  })
 }
 
 resource "aws_sns_topic_subscription" "email" {
@@ -65,9 +65,9 @@ resource "aws_cloudwatch_log_group" "app" {
   name              = "/aws/app/${var.project_name}"
   retention_in_days = 30
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-log-group"
-  }
+  })
 }
 
 # EC2 & ASG Alarms
@@ -90,9 +90,9 @@ resource "aws_cloudwatch_metric_alarm" "high_cpu" {
     AutoScalingGroupName = aws_autoscaling_group.app.name
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-high-cpu-alarm"
-  }
+  })
 }
 
 resource "aws_cloudwatch_metric_alarm" "asg_min_capacity" {
@@ -230,9 +230,9 @@ resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
     FunctionName = aws_lambda_function.get_items.function_name
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-lambda-errors-alarm"
-  }
+  })
 }
 
 # CloudWatch Operations Dashboard
