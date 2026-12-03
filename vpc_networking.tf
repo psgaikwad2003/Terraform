@@ -8,18 +8,18 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
   enable_dns_support   = var.enable_dns_support
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-vpc"
-  }
+  })
 }
 
 # Internet Gateway
 resource "aws_internet_gateway" "main_igw" {
   vpc_id = aws_vpc.main.id
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-igw"
-  }
+  })
 }
 
 # Public Subnets
@@ -30,10 +30,10 @@ resource "aws_subnet" "public" {
   availability_zone       = data.aws_availability_zones.available.names[count.index]
   map_public_ip_on_launch = true
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-public-${count.index + 1}"
     Tier = "public"
-  }
+  })
 }
 
 # Private Subnets
@@ -43,10 +43,10 @@ resource "aws_subnet" "private" {
   cidr_block        = var.private_subnet_cidrs[count.index]
   availability_zone = data.aws_availability_zones.available.names[count.index]
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-private-${count.index + 1}"
     Tier = "private"
-  }
+  })
 }
 
 # Elastic IP for NAT Gateway
@@ -54,9 +54,9 @@ resource "aws_eip" "nat_eip" {
   domain     = "vpc"
   depends_on = [aws_internet_gateway.main_igw]
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-nat-eip"
-  }
+  })
 }
 
 # NAT Gateway for private subnet outbound access
@@ -65,9 +65,9 @@ resource "aws_nat_gateway" "main_nat" {
   subnet_id     = aws_subnet.public[0].id
   depends_on    = [aws_internet_gateway.main_igw]
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-nat-gateway"
-  }
+  })
 }
 
 # Route Tables
@@ -79,10 +79,10 @@ resource "aws_route_table" "public_rt" {
     gateway_id = aws_internet_gateway.main_igw.id
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name        = "${var.project_name}-public-rt"
     Description = "Public routing table directing default egress to Internet Gateway"
-  }
+  })
 }
 
 resource "aws_route_table" "private_rt" {
@@ -93,9 +93,9 @@ resource "aws_route_table" "private_rt" {
     nat_gateway_id = aws_nat_gateway.main_nat.id
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-private-rt"
-  }
+  })
 }
 
 # Route Table Associations
