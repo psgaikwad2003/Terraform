@@ -77,9 +77,9 @@ resource "aws_security_group" "alb" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-alb-entry-sg"
-  }
+  })
 }
 
 # EC2 App Security Group
@@ -103,9 +103,9 @@ resource "aws_security_group" "ec2" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-ec2-fleet-sg"
-  }
+  })
 }
 
 # IAM Role for EC2 SSM Agent
@@ -196,11 +196,11 @@ resource "aws_lb" "main" {
   security_groups    = [aws_security_group.alb.id]
   subnets            = aws_subnet.public[*].id
 
-  enable_deletion_protection = false
+  enable_deletion_protection = var.enable_deletion_protection
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-alb"
-  }
+  })
 }
 
 resource "aws_lb_target_group" "app" {
