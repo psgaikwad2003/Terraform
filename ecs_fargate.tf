@@ -32,6 +32,11 @@ resource "aws_ecs_cluster_capacity_providers" "main" {
 resource "aws_cloudwatch_log_group" "ecs_logs" {
   name              = "/ecs/${var.project_name}-app"
   retention_in_days = 30
+  kms_key_id        = aws_kms_key.storage_key.arn
+
+  tags = merge(local.common_tags, {
+    Name = "${local.name_prefix}-ecs-logs"
+  })
 }
 
 # Task Execution IAM Role
