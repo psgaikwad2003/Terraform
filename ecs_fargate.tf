@@ -11,9 +11,9 @@ resource "aws_ecs_cluster" "main" {
     value = "enabled"
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-ecs-cluster"
-  }
+  })
 }
 
 resource "aws_ecs_cluster_capacity_providers" "main" {
@@ -159,9 +159,9 @@ resource "aws_ecs_task_definition" "main_app" {
     }
   ])
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-task"
-  }
+  })
 }
 
 # Application Load Balancer for ECS
@@ -174,9 +174,9 @@ resource "aws_lb" "ecs_alb" {
 
   enable_deletion_protection = var.enable_deletion_protection
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-ecs-alb"
-  }
+  })
 }
 
 resource "aws_lb_target_group" "ecs_tg" {
@@ -252,9 +252,9 @@ resource "aws_ecs_service" "main_app" {
 
   depends_on = [aws_lb_listener.ecs_http]
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-service"
-  }
+  })
 }
 
 # Auto Scaling for ECS Service
