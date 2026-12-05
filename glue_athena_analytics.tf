@@ -44,7 +44,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "datalake_lifecycle" {
     }
 
     transition {
-      days          = 90
+      days          = var.datalake_glacier_transition_days
       storage_class = "GLACIER"
     }
   }
@@ -134,7 +134,7 @@ resource "aws_athena_workgroup" "analytics_workgroup" {
   configuration {
     enforce_workgroup_configuration    = true
     publish_cloudwatch_metrics_enabled = true
-    bytes_scanned_cutoff_per_query     = 10737418240 # 10 GB safeguard limit
+    bytes_scanned_cutoff_per_query     = var.athena_query_cutoff_gb * 1073741824
 
     result_configuration {
       output_location = "s3://${aws_s3_bucket.data_lake.bucket}/athena-results/"
