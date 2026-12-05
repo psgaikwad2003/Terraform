@@ -17,8 +17,10 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "datalake_encrypti
 
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.storage_key.arn
     }
+    bucket_key_enabled = true
   }
 }
 
