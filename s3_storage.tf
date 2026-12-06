@@ -24,9 +24,10 @@ resource "aws_s3_bucket" "assets" {
   bucket        = "${var.project_name}-assets-${random_id.bucket_suffix.hex}"
   force_destroy = false
 
-  tags = {
+  tags = merge(local.common_tags, {
+    Name    = "${local.name_prefix}-assets"
     Purpose = "static-assets"
-  }
+  })
 }
 
 resource "aws_s3_bucket_public_access_block" "assets" {
@@ -111,9 +112,10 @@ resource "aws_s3_bucket" "logs" {
   bucket        = "${var.project_name}-logs-${random_id.bucket_suffix.hex}"
   force_destroy = false
 
-  tags = {
+  tags = merge(local.common_tags, {
+    Name    = "${local.name_prefix}-logs"
     Purpose = "access-logs"
-  }
+  })
 }
 
 resource "aws_s3_bucket_public_access_block" "logs" {
@@ -170,10 +172,11 @@ resource "aws_s3_bucket" "backups" {
   object_lock_enabled = true
   force_destroy       = false
 
-  tags = {
+  tags = merge(local.common_tags, {
+    Name       = "${local.name_prefix}-backups"
     Purpose    = "backups"
     Compliance = "required"
-  }
+  })
 }
 
 resource "aws_s3_bucket_public_access_block" "backups" {
