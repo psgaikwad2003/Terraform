@@ -143,9 +143,9 @@ resource "aws_cloudfront_distribution" "main_cdn" {
     cloudfront_default_certificate = true
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-cdn"
-  }
+  })
 }
 
 # Outputs
