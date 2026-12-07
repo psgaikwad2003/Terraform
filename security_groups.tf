@@ -33,9 +33,9 @@ resource "aws_security_group" "alb_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-alb-sg"
-  }
+  })
 }
 
 # Web Tier Security Group
@@ -69,9 +69,9 @@ resource "aws_security_group" "web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-web-sg"
-  }
+  })
 }
 
 # Database Security Group
@@ -96,9 +96,9 @@ resource "aws_security_group" "db_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-db-sg"
-  }
+  })
 }
 
 # Lambda Function Security Group
@@ -115,9 +115,9 @@ resource "aws_security_group" "lambda_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-lambda-sg"
-  }
+  })
 }
 
 # Bastion Host Security Group
@@ -142,9 +142,9 @@ resource "aws_security_group" "bastion_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-bastion-sg"
-  }
+  })
 }
 
 # EFS Mount Target Security Group
@@ -169,9 +169,9 @@ resource "aws_security_group" "efs_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-efs-sg"
-  }
+  })
 }
 
 # ElastiCache Redis Security Group
@@ -196,7 +196,7 @@ resource "aws_security_group" "redis_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-redis-sg"
-  }
+  })
 }
