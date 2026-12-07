@@ -29,7 +29,9 @@ resource "aws_iam_user" "developers" {
   for_each      = toset(var.developer_users)
   name          = each.key
   force_destroy = true
-  tags          = { Team = "engineering" }
+  tags = merge(local.common_tags, {
+    Team = "engineering"
+  })
 }
 
 resource "aws_iam_user_group_membership" "developers" {
@@ -97,6 +99,7 @@ resource "aws_iam_role" "cicd_role" {
   name                 = "${var.project_name}-cicd-role"
   description          = "Role assumed by CI/CD pipeline"
   max_session_duration = 7200
+  tags                 = local.common_tags
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -173,6 +176,7 @@ resource "aws_iam_role_policy_attachment" "cicd" {
 resource "aws_iam_role" "auditor_role" {
   name        = "${var.project_name}-auditor-role"
   description = "Read-only access for security auditors"
+  tags        = local.common_tags
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
