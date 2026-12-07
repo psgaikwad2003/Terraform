@@ -12,9 +12,9 @@ resource "aws_api_gateway_rest_api" "main_api" {
     types = ["REGIONAL"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-rest-api"
-  }
+  })
 }
 
 # 1. Resource: /items
@@ -142,6 +142,10 @@ resource "aws_cloudwatch_log_group" "api_gw_logs" {
   name              = "/aws/api-gateway/${var.project_name}-logs"
   retention_in_days = 30
   kms_key_id        = aws_kms_key.storage_key.arn
+
+  tags = merge(local.common_tags, {
+    Name = "${local.name_prefix}-apigw-logs"
+  })
 }
 
 resource "aws_api_gateway_stage" "prod_stage" {
@@ -163,9 +167,9 @@ resource "aws_api_gateway_stage" "prod_stage" {
     })
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-prod-stage"
-  }
+  })
 }
 
 resource "aws_api_gateway_method_settings" "all_methods" {
