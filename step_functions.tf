@@ -6,6 +6,7 @@
 resource "aws_cloudwatch_log_group" "sfn_logs" {
   name              = "/aws/vendedlogs/states/${var.project_name}-order-workflow"
   retention_in_days = 30
+  kms_key_id        = aws_kms_key.storage_key.arn
 
   tags = merge(local.common_tags, {
     Name = "${local.name_prefix}-sfn-logs"
