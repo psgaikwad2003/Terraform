@@ -34,8 +34,11 @@ resource "aws_kinesis_stream" "events_stream" {
 resource "aws_cloudwatch_log_group" "firehose_logs" {
   name              = "/aws/kinesisfirehose/${local.name_prefix}-s3-delivery"
   retention_in_days = 30
+  kms_key_id        = aws_kms_key.storage_key.arn
 
-  tags = local.common_tags
+  tags = merge(local.common_tags, {
+    Name = "${local.name_prefix}-firehose-logs"
+  })
 }
 
 resource "aws_cloudwatch_log_stream" "firehose_log_stream" {
