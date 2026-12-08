@@ -23,6 +23,7 @@ resource "aws_cloudwatch_event_archive" "bus_archive" {
 resource "aws_cloudwatch_log_group" "eventbridge_logs" {
   name              = "/aws/events/${var.project_name}-audit"
   retention_in_days = 30
+  kms_key_id        = aws_kms_key.storage_key.arn
 
   tags = merge(local.common_tags, {
     Name = "${local.name_prefix}-eventbridge-logs"
