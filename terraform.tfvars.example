@@ -29,3 +29,9 @@ athena_query_cutoff_gb           = 10
 # Real-Time Ingestion (Kinesis)
 kinesis_shard_count            = 1
 kinesis_retention_period_hours = 24
+
+# Storage, Encryption & Safety Controls
+enable_deletion_protection = true
+rds_storage_type           = "gp3"
+kms_deletion_window_days   = 30
+allowed_countries          = ["US", "CA", "GB", "DE", "IN"]
