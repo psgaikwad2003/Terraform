@@ -115,6 +115,12 @@ terraform apply
 - **Pre-commit Hooks**: Enforces trailing whitespace cleanup, JSON/YAML linting, and automated `terraform fmt` prior to commit creation.
 - **Example Variable Configuration**: `terraform.tfvars.example` provides a documented baseline for environment customization.
 
+## Security Encryption, Tagging & Cost Controls Updates (1–9 Dec)
+
+- **End-to-End Log & Bucket Encryption**: Encrypted CloudWatch log groups (App, VPC Flow Logs, ECS, Kinesis Firehose, EventBridge, Step Functions) and audit/pipeline/data-lake S3 buckets with Customer Managed KMS Keys and S3 Bucket Keys.
+- **Standardized Resource Tagging**: Propagated `local.common_tags` consistently across VPC networking, security groups, IAM, DynamoDB, EC2/ECS ALBs, API Gateway, S3, and CloudFront.
+- **Analytics & Storage Controls**: Wired `datalake_glacier_transition_days` and `athena_query_cutoff_gb` variables, enforced `BucketOwnerEnforced` ownership on backup buckets, and documented safety flags in `terraform.tfvars.example`.
+
 ## Parameter Validation & Protection Updates (28–30 Nov)
 
 - **Key Safety & Rotation Controls**: Enforced KMS policy lockout safety checks across database CMKs and standardized configurable deletion windows.
