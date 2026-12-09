@@ -250,3 +250,19 @@ output "dynamodb_items_stream_arn" {
   description = "ARN of the DynamoDB items table CDC event stream"
   value       = aws_dynamodb_table.items_table.stream_arn
 }
+
+# Audit Logging & WAF Filtering
+output "vpc_flow_logs_group_arn" {
+  description = "ARN of the encrypted VPC Flow Logs CloudWatch log group"
+  value       = aws_cloudwatch_log_group.vpc_flow_logs.arn
+}
+
+output "waf_blocked_ip_set_arn" {
+  description = "ARN of the regional WAFv2 blocked IP set"
+  value       = aws_wafv2_ip_set.blocked_ips.arn
+}
+
+output "kms_rds_key_arn" {
+  description = "ARN of the dedicated KMS key used for RDS encryption"
+  value       = aws_kms_key.rds.arn
+}
