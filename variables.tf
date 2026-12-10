@@ -72,6 +72,11 @@ variable "waf_rate_limit" {
   description = "Maximum number of requests permitted per 5-minute evaluation period per IP"
   type        = number
   default     = 2000
+
+  validation {
+    condition     = var.waf_rate_limit >= 100
+    error_message = "WAF rate limit must be at least 100 requests per 5-minute period."
+  }
 }
 
 variable "custom_domain_name" {
@@ -108,6 +113,11 @@ variable "kinesis_shard_count" {
   description = "Number of shards allocated for the Kinesis Data Stream"
   type        = number
   default     = 1
+
+  validation {
+    condition     = var.kinesis_shard_count >= 1
+    error_message = "Kinesis stream must have at least 1 shard."
+  }
 }
 
 variable "kinesis_retention_period_hours" {
