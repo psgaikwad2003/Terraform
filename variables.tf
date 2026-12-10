@@ -124,6 +124,11 @@ variable "kinesis_retention_period_hours" {
   description = "Length of time data records are accessible after they are added to the Kinesis stream"
   type        = number
   default     = 24
+
+  validation {
+    condition     = var.kinesis_retention_period_hours >= 24 && var.kinesis_retention_period_hours <= 8760
+    error_message = "Kinesis retention period must be between 24 and 8760 hours."
+  }
 }
 
 variable "kms_deletion_window_days" {
