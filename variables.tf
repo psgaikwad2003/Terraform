@@ -89,12 +89,22 @@ variable "datalake_glacier_transition_days" {
   description = "Days before transitioning raw data lake objects to Glacier storage"
   type        = number
   default     = 90
+
+  validation {
+    condition     = var.datalake_glacier_transition_days >= 30
+    error_message = "Data lake Glacier transition must be at least 30 days."
+  }
 }
 
 variable "athena_query_cutoff_gb" {
   description = "Safeguard cutoff limit in gigabytes for Athena query data scanned"
   type        = number
   default     = 10
+
+  validation {
+    condition     = var.athena_query_cutoff_gb >= 1
+    error_message = "Athena query cutoff limit must be at least 1 GB."
+  }
 }
 
 variable "enable_flow_logs" {
