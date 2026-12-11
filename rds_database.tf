@@ -43,9 +43,9 @@ resource "aws_db_subnet_group" "main" {
   name       = "${var.project_name}-db-subnet-group"
   subnet_ids = aws_subnet.private[*].id
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-db-subnet-group"
-  }
+  })
 }
 
 # RDS Security Group
@@ -70,9 +70,9 @@ resource "aws_security_group" "rds" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-rds-sg"
-  }
+  })
 }
 
 # KMS Key for Database Storage Encryption
@@ -103,9 +103,9 @@ resource "aws_secretsmanager_secret" "db_password" {
   kms_key_id              = aws_kms_key.rds.arn
   recovery_window_in_days = 7
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-db-secret"
-  }
+  })
 }
 
 resource "aws_secretsmanager_secret_version" "db_password" {
@@ -200,9 +200,9 @@ resource "aws_db_instance" "primary" {
   copy_tags_to_snapshot               = true
   iam_database_authentication_enabled = true
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-rds-primary"
-  }
+  })
 }
 
 # Read Replica RDS Instance
@@ -226,9 +226,9 @@ resource "aws_db_instance" "replica" {
   monitoring_interval                   = 60
   monitoring_role_arn                   = aws_iam_role.rds_monitoring.arn
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "${var.project_name}-rds-replica"
-  }
+  })
 }
 
 # Enhanced Monitoring IAM Role
