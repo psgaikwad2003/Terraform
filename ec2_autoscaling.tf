@@ -189,6 +189,13 @@ resource "aws_launch_template" "app" {
     })
   }
 
+  tag_specifications {
+    resource_type = "volume"
+    tags = merge(local.common_tags, {
+      Name = "${var.project_name}-web-volume"
+    })
+  }
+
   tags = merge(local.common_tags, {
     Name = "${var.project_name}-launch-template"
   })
