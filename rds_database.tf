@@ -211,6 +211,7 @@ resource "aws_db_instance" "replica" {
   instance_class      = var.db_instance_class
   replicate_source_db = aws_db_instance.primary.identifier
   storage_encrypted   = true
+  kms_key_id          = aws_kms_key.rds.arn
 
   publicly_accessible    = false
   vpc_security_group_ids = [aws_security_group.rds.id]
@@ -243,6 +244,8 @@ resource "aws_iam_role" "rds_monitoring" {
       Principal = { Service = "monitoring.rds.amazonaws.com" }
     }]
   })
+
+  tags = local.common_tags
 }
 
 resource "aws_iam_role_policy_attachment" "rds_monitoring" {
