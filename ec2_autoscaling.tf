@@ -120,6 +120,8 @@ resource "aws_iam_role" "ec2_role" {
       Principal = { Service = "ec2.amazonaws.com" }
     }]
   })
+
+  tags = local.common_tags
 }
 
 resource "aws_iam_role_policy_attachment" "ssm" {
@@ -182,10 +184,14 @@ resource "aws_launch_template" "app" {
 
   tag_specifications {
     resource_type = "instance"
-    tags = {
+    tags = merge(local.common_tags, {
       Name = "${var.project_name}-web-instance"
-    }
+    })
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-launch-template"
+  })
 }
 
 # Application Load Balancer
@@ -215,6 +221,10 @@ resource "aws_lb_target_group" "app" {
     unhealthy_threshold = 3
     interval            = 30
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-tg"
+  })
 }
 
 resource "aws_lb_listener" "http" {
