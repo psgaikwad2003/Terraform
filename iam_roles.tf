@@ -44,6 +44,7 @@ resource "aws_iam_user_group_membership" "developers" {
 resource "aws_iam_policy" "developer_policy" {
   name        = "${var.project_name}-developer-policy"
   description = "Developer policy with read-only infra access"
+  tags        = local.common_tags
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -123,6 +124,7 @@ resource "aws_iam_role" "cicd_role" {
 resource "aws_iam_policy" "cicd_policy" {
   name        = "${var.project_name}-cicd-policy"
   description = "Deployment permissions for CI/CD"
+  tags        = local.common_tags
 
   policy = jsonencode({
     Version = "2012-10-17"
