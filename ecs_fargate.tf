@@ -184,11 +184,12 @@ resource "aws_lb" "ecs_alb" {
 }
 
 resource "aws_lb_target_group" "ecs_tg" {
-  name        = "${var.project_name}-ecs-tg"
-  port        = 8080
-  protocol    = "HTTP"
-  vpc_id      = aws_vpc.main.id
-  target_type = "ip"
+  name                 = "${var.project_name}-ecs-tg"
+  port                 = 8080
+  protocol             = "HTTP"
+  vpc_id               = aws_vpc.main.id
+  target_type          = "ip"
+  deregistration_delay = 30
 
   health_check {
     enabled             = true
