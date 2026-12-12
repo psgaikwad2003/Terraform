@@ -51,6 +51,8 @@ resource "aws_iam_role" "ecs_task_execution_role" {
       Principal = { Service = "ecs-tasks.amazonaws.com" }
     }]
   })
+
+  tags = local.common_tags
 }
 
 resource "aws_iam_role_policy_attachment" "ecs_task_execution_policy" {
@@ -70,6 +72,8 @@ resource "aws_iam_role" "ecs_task_role" {
       Principal = { Service = "ecs-tasks.amazonaws.com" }
     }]
   })
+
+  tags = local.common_tags
 }
 
 resource "aws_iam_role_policy" "ecs_task_policy" {
@@ -197,6 +201,10 @@ resource "aws_lb_target_group" "ecs_tg" {
     timeout             = 5
     unhealthy_threshold = 2
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-ecs-tg"
+  })
 }
 
 resource "aws_lb_listener" "ecs_http" {
