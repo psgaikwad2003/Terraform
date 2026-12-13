@@ -107,6 +107,7 @@ resource "aws_cloudwatch_metric_alarm" "asg_min_capacity" {
   statistic           = "Minimum"
   threshold           = var.min_size
   alarm_actions       = [aws_sns_topic.alerts.arn]
+  ok_actions          = [aws_sns_topic.alerts.arn]
 
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.app.name
