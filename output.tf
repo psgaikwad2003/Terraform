@@ -266,3 +266,13 @@ output "kms_rds_key_arn" {
   description = "ARN of the dedicated KMS key used for RDS encryption"
   value       = aws_kms_key.rds.arn
 }
+
+output "efs_access_point_arn" {
+  description = "ARN of the EFS application data access point"
+  value       = aws_efs_access_point.app_data.arn
+}
+
+output "app_logs_group_arn" {
+  description = "ARN of the encrypted application CloudWatch log group"
+  value       = aws_cloudwatch_log_group.app.arn
+}
