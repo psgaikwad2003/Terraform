@@ -4,7 +4,8 @@
 
 # Centralized Cognito User Pool for customer and API authentication
 resource "aws_cognito_user_pool" "main" {
-  name = var.cognito_user_pool_name != "" ? var.cognito_user_pool_name : "${local.name_prefix}-user-pool"
+  name                = var.cognito_user_pool_name != "" ? var.cognito_user_pool_name : "${local.name_prefix}-user-pool"
+  deletion_protection = var.enable_deletion_protection ? "ACTIVE" : "INACTIVE"
 
   username_attributes      = ["email"]
   auto_verified_attributes = ["email"]
