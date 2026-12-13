@@ -111,6 +111,10 @@ resource "aws_cloudwatch_metric_alarm" "asg_min_capacity" {
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.app.name
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-asg-min-capacity-alarm"
+  })
 }
 
 # ALB Alarms
@@ -132,6 +136,10 @@ resource "aws_cloudwatch_metric_alarm" "alb_5xx_errors" {
   dimensions = {
     LoadBalancer = aws_lb.main.arn_suffix
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-alb-5xx-alarm"
+  })
 }
 
 resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
@@ -151,6 +159,10 @@ resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
     TargetGroup  = aws_lb_target_group.app.arn_suffix
     LoadBalancer = aws_lb.main.arn_suffix
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-unhealthy-hosts-alarm"
+  })
 }
 
 # RDS Alarms
@@ -210,6 +222,10 @@ resource "aws_cloudwatch_metric_alarm" "ecs_memory_high" {
     ClusterName = aws_ecs_cluster.main.name
     ServiceName = aws_ecs_service.main_app.name
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-ecs-high-memory-alarm"
+  })
 }
 
 # Lambda Error Metric Alarm
