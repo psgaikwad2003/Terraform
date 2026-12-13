@@ -115,6 +115,12 @@ terraform apply
 - **Pre-commit Hooks**: Enforces trailing whitespace cleanup, JSON/YAML linting, and automated `terraform fmt` prior to commit creation.
 - **Example Variable Configuration**: `terraform.tfvars.example` provides a documented baseline for environment customization.
 
+## Variable Validation, Tag Coverage & Hardening Updates (10–13 Dec)
+
+- **Comprehensive Input Validations**: Added validation constraints for `vpc_cidr`, `waf_rate_limit`, `kinesis_shard_count`, `kinesis_retention_period_hours`, `datalake_glacier_transition_days`, and `athena_query_cutoff_gb`.
+- **RDS & Compute Hardening**: Bound RDS read replica encryption to the dedicated KMS CMK, added target group deregistration delays (`30s`) and strict `200` matchers, and tagged launch template EBS volumes.
+- **Identity & Storage Lifecycle**: Enabled Cognito User Pool deletion protection tied to `var.enable_deletion_protection` and added 7-day incomplete multipart upload cleanup on assets and backups S3 buckets.
+
 ## Security Encryption, Tagging & Cost Controls Updates (1–9 Dec)
 
 - **End-to-End Log & Bucket Encryption**: Encrypted CloudWatch log groups (App, VPC Flow Logs, ECS, Kinesis Firehose, EventBridge, Step Functions) and audit/pipeline/data-lake S3 buckets with Customer Managed KMS Keys and S3 Bucket Keys.
