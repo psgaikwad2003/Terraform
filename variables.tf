@@ -93,6 +93,11 @@ variable "custom_domain_name" {
   description = "Custom root domain name for API endpoints and Route 53 zones"
   type        = string
   default     = "example.com"
+
+  validation {
+    condition     = can(regex("^[a-z0-9.-]+\\.[a-z]{2,}$", var.custom_domain_name))
+    error_message = "Custom domain name must be a valid lowercase domain name."
+  }
 }
 
 variable "datalake_glacier_transition_days" {
