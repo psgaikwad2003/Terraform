@@ -45,12 +45,12 @@ resource "aws_route53_record" "efs_internal" {
 
 # ACM SSL/TLS Certificate for secure HTTPS transport
 resource "aws_acm_certificate" "app_cert" {
-  domain_name       = "api.${var.project_name}.com"
+  domain_name       = "api.${var.custom_domain_name}"
   validation_method = "DNS"
   key_algorithm     = "RSA_2048"
 
   subject_alternative_names = [
-    "*.${var.project_name}.com"
+    "*.${var.custom_domain_name}"
   ]
 
   lifecycle {
