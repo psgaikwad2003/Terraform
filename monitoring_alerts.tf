@@ -184,6 +184,10 @@ resource "aws_cloudwatch_metric_alarm" "rds_cpu" {
   dimensions = {
     DBInstanceIdentifier = aws_db_instance.primary.identifier
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-rds-high-cpu-alarm"
+  })
 }
 
 resource "aws_cloudwatch_metric_alarm" "rds_free_storage" {
@@ -202,6 +206,10 @@ resource "aws_cloudwatch_metric_alarm" "rds_free_storage" {
   dimensions = {
     DBInstanceIdentifier = aws_db_instance.primary.identifier
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-rds-low-storage-alarm"
+  })
 }
 
 # ECS Service Alarm
