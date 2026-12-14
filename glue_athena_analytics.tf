@@ -32,6 +32,22 @@ resource "aws_s3_bucket_public_access_block" "datalake_public_block" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_bucket_ownership_controls" "datalake_ownership" {
+  bucket = aws_s3_bucket.data_lake.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "datalake_versioning" {
+  bucket = aws_s3_bucket.data_lake.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
 resource "aws_s3_bucket_lifecycle_configuration" "datalake_lifecycle" {
   bucket = aws_s3_bucket.data_lake.id
 
