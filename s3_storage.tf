@@ -90,7 +90,7 @@ resource "aws_s3_bucket_cors_configuration" "assets" {
   cors_rule {
     allowed_headers = ["*"]
     allowed_methods = ["GET", "HEAD"]
-    allowed_origins = ["https://*.${var.project_name}.com"]
+    allowed_origins = ["https://*.${var.custom_domain_name}"]
     expose_headers  = ["ETag"]
     max_age_seconds = 3000
   }
