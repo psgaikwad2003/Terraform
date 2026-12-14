@@ -39,6 +39,29 @@ resource "aws_s3_bucket_public_access_block" "config_public_block" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_bucket_lifecycle_configuration" "config_lifecycle" {
+  bucket = aws_s3_bucket.config_bucket.id
+
+  rule {
+    id     = "config-snapshot-retention"
+    status = "Enabled"
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+
+    transition {
+      days          = 30
+      storage_class = "STANDARD_IA"
+    }
+
+    transition {
+      days          = 90
+      storage_class = "GLACIER"
+    }
+  }
+}
+
 # Bucket policy allowing AWS Config delivery
 resource "aws_s3_bucket_policy" "config_bucket_policy" {
   bucket     = aws_s3_bucket.config_bucket.id
