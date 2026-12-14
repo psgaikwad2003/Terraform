@@ -24,6 +24,11 @@ variable "project_name" {
   description = "Project name prefix used for resource naming and tagging"
   type        = string
   default     = "my-company-app"
+
+  validation {
+    condition     = can(regex("^[a-z0-9-]+$", var.project_name)) && length(var.project_name) <= 24
+    error_message = "Project name must use lowercase alphanumeric characters or hyphens and be at most 24 characters."
+  }
 }
 
 variable "cost_center" {
