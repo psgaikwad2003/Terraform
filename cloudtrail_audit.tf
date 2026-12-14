@@ -39,6 +39,29 @@ resource "aws_s3_bucket_public_access_block" "cloudtrail_public_block" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_bucket_lifecycle_configuration" "cloudtrail_lifecycle" {
+  bucket = aws_s3_bucket.cloudtrail_bucket.id
+
+  rule {
+    id     = "cloudtrail-audit-retention"
+    status = "Enabled"
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+
+    transition {
+      days          = 30
+      storage_class = "STANDARD_IA"
+    }
+
+    transition {
+      days          = 90
+      storage_class = "GLACIER"
+    }
+  }
+}
+
 # Policy allowing AWS CloudTrail to write audit trails to S3
 resource "aws_s3_bucket_policy" "cloudtrail_bucket_policy" {
   bucket     = aws_s3_bucket.cloudtrail_bucket.id
