@@ -276,3 +276,23 @@ output "app_logs_group_arn" {
   description = "ARN of the encrypted application CloudWatch log group"
   value       = aws_cloudwatch_log_group.app.arn
 }
+
+output "route53_health_check_id" {
+  description = "ID of the Route 53 application health check"
+  value       = aws_route53_health_check.app_health.id
+}
+
+output "ssm_patch_window_id" {
+  description = "ID of the weekly Systems Manager patching maintenance window"
+  value       = aws_ssm_maintenance_window.weekly_patching.id
+}
+
+output "glue_crawler_name" {
+  description = "Name of the AWS Glue data lake schema crawler"
+  value       = aws_glue_crawler.data_crawler.name
+}
+
+output "aws_config_recorder_id" {
+  description = "ID of the AWS Config configuration recorder"
+  value       = aws_config_configuration_recorder.main.id
+}
