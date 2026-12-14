@@ -39,6 +39,31 @@ resource "aws_s3_bucket_public_access_block" "pipeline_public_block" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_bucket_ownership_controls" "pipeline_ownership" {
+  bucket = aws_s3_bucket.pipeline_artifacts.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+resource "aws_s3_bucket_lifecycle_configuration" "pipeline_lifecycle" {
+  bucket = aws_s3_bucket.pipeline_artifacts.id
+
+  rule {
+    id     = "expire-pipeline-artifacts"
+    status = "Enabled"
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+
+    expiration {
+      days = 30
+    }
+  }
+}
+
 # IAM Role for AWS CodeBuild
 resource "aws_iam_role" "codebuild_role" {
   name = "${var.project_name}-codebuild-role"
