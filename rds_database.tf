@@ -99,9 +99,10 @@ resource "random_password" "db_password" {
 }
 
 resource "aws_secretsmanager_secret" "db_password" {
-  name                    = "${var.project_name}/rds/db-password"
-  kms_key_id              = aws_kms_key.rds.arn
-  recovery_window_in_days = 7
+  name                           = "${var.project_name}/rds/db-password"
+  kms_key_id                     = aws_kms_key.rds.arn
+  recovery_window_in_days        = 7
+  force_overwrite_replica_secret = false
 
   tags = merge(local.common_tags, {
     Name = "${var.project_name}-db-secret"
@@ -158,6 +159,10 @@ resource "aws_db_parameter_group" "postgres" {
     name  = "idle_in_transaction_session_timeout"
     value = "60000"
   }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-pg-params"
+  })
 }
 
 # Primary Multi-AZ RDS Instance
