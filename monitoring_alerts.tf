@@ -101,6 +101,7 @@ resource "aws_cloudwatch_metric_alarm" "asg_min_capacity" {
   alarm_description   = "ASG is at minimum capacity"
   comparison_operator = "LessThanOrEqualToThreshold"
   evaluation_periods  = 2
+  datapoints_to_alarm = 2
   metric_name         = "GroupInServiceInstances"
   namespace           = "AWS/AutoScaling"
   period              = 300
@@ -243,6 +244,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
   alarm_description   = "Lambda execution error count exceeded ${var.lambda_error_threshold}"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
+  datapoints_to_alarm = 2
   metric_name         = "Errors"
   namespace           = "AWS/Lambda"
   period              = 300
