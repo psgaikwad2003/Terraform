@@ -115,6 +115,12 @@ terraform apply
 - **Pre-commit Hooks**: Enforces trailing whitespace cleanup, JSON/YAML linting, and automated `terraform fmt` prior to commit creation.
 - **Example Variable Configuration**: `terraform.tfvars.example` provides a documented baseline for environment customization.
 
+## Domain Parameterization & Bucket Hardening Updates (14 Dec)
+
+- **Domain & Validation Controls**: Parameterized ACM certificates, CORS origins, and SSM CORS settings with `var.custom_domain_name`, added `CostCenter` to provider `default_tags`, and enforced validation rules for `aws_region`, `project_name`, and `custom_domain_name`.
+- **Audit, CI/CD & Data Lake S3 Hardening**: Added lifecycle tiering/expiration and 7-day incomplete multipart upload cleanup across CloudTrail, AWS Config, and CodePipeline artifact buckets, plus `BucketOwnerEnforced` ownership controls and versioning on pipeline and data lake buckets.
+- **Observability & Database Polish**: Completed alarm tag coverage and `datapoints_to_alarm` calibration across RDS, ASG, and Lambda alarms, added replica overwrite protection on the RDS master secret, and exposed health check, SSM, Glue, and Config outputs.
+
 ## Variable Validation, Tag Coverage & Hardening Updates (10–13 Dec)
 
 - **Comprehensive Input Validations**: Added validation constraints for `vpc_cidr`, `waf_rate_limit`, `kinesis_shard_count`, `kinesis_retention_period_hours`, `datalake_glacier_transition_days`, and `athena_query_cutoff_gb`.
