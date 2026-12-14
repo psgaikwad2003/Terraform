@@ -2,6 +2,11 @@ variable "aws_region" {
   description = "Target AWS deployment region"
   type        = string
   default     = "us-east-1"
+
+  validation {
+    condition     = can(regex("^[a-z]{2}-[a-z]+-[0-9]+$", var.aws_region))
+    error_message = "AWS region must be a valid region identifier (e.g., us-east-1)."
+  }
 }
 
 variable "environment" {
