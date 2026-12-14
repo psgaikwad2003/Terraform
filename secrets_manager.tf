@@ -154,9 +154,11 @@ resource "aws_ssm_parameter" "api_cors_origins" {
   description = "Allowed origins for API CORS preflight validation"
   type        = "String"
   tier        = "Standard"
-  value       = "https://*.${var.project_name}.com"
+  value       = "https://*.${var.custom_domain_name}"
 
-  tags = local.common_tags
+  tags = merge(local.common_tags, {
+    Name = "${local.name_prefix}-api-cors-origins"
+  })
 }
 
 
